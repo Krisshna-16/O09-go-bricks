@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-green: #00FF41;
+  --color-brand-dark-green: #008F20;
+  --color-brand-darker-green: #003F0F;
+  --color-charcoal-card: #1A1A1A;
+  --color-charcoal-border: #2E2E2E;
+  --color-black-main: #0A0A0A;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  --animate-fade-in: fade-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Custom scrollbars for a premium dark interface */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E2E2E;
+  border-radius: 3px;
+  border: 1px solid #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00FF41;
+}
+
+/* Base resets */
+html, body {
+  background-color: #0A0A0A;
+  color: #FFFFFF;
+  font-family: 'Inter', system-ui, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Accent Glow Styling */
+.glow-green-text {
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.4), 0 0 16px rgba(0, 255, 65, 0.15);
+}
+
+.glow-green-box {
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.08);
+  border-color: rgba(0, 255, 65, 0.2);
+}
+
+.glow-green-box:hover {
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+  border-color: rgba(0, 255, 65, 0.45);
+}
+
+/* Print Overrides */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 1.2cm;
+  }
+  
+  html, body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 10pt !important;
+    line-height: 1.35 !important;
+  }
+
+  #root {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    display: block !important;
+    min-height: auto !important;
+  }
+
+  /* Hide tabs, export buttons, and top dynamic actions */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Sequentially display all tabs during print */
+  .print-force-block {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    page-break-inside: avoid;
+    margin-bottom: 2rem !important;
+  }
+
+  /* Style cards for high contrast white printing */
+  .print-card-style {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #CCCCCC !important;
+    box-shadow: none !important;
+    padding: 1rem !important;
+    border-radius: 4px !important;
+  }
+
+  /* Typography formatting for printed media */
+  .print-heading-main {
+    color: #000000 !important;
+    font-size: 18pt !important;
+    border-bottom: 2px solid #000000 !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .print-heading-sub {
+    color: #444444 !important;
+    font-size: 10pt !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .print-section-title {
+    color: #000000 !important;
+    font-size: 13pt !important;
+    border-bottom: 1.5px solid #333333 !important;
+    padding-bottom: 2px !important;
+    margin-top: 1.5rem !important;
+    margin-bottom: 0.8rem !important;
+  }
+
+  /* Grid layouts inside print standard list or layout */
+  .print-grid-1 {
+    display: block !important;
+  }
+
+  .print-grid-2 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.8rem !important;
+  }
+  
+  .print-grid-3 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr 1fr !important;
+    gap: 0.8rem !important;
+  }
+
+  .print-grid-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+
+  /* Custom table print formatting */
+  .print-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .print-table tr {
+    page-break-inside: avoid;
+  }
+
+  .print-table th {
+    background-color: #EAEAEA !important;
+    color: #000000 !important;
+    border: 1px solid #BBBBBB !important;
+    font-weight: 700 !important;
+    font-size: 8pt !important;
+    padding: 5px 6px !important;
+  }
+
+  .print-table td {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #CCCCCC !important;
+    font-size: 8pt !important;
+    padding: 5px 6px !important;
+  }
+}
